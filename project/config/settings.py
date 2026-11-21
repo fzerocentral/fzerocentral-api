@@ -11,20 +11,80 @@ Deployment guidance
 https://docs.djangoproject.com/en/dev/howto/deployment/checklist/
 """
 
+from enum import Enum
 from pathlib import Path
 
 import environ
 
 
 # Build paths like this: REPO_DIR / 'subdir'.
-REPO_DIR = Path(__file__).resolve().parent.parent.parent.parent
-PROJECT_DIR = Path(__file__).resolve().parent.parent.parent
-SETTINGS_DIR = Path(__file__).resolve().parent
+REPO_DIR = Path(__file__).resolve().parent.parent.parent
 
 
 env = environ.Env()
 # Read environment variables from the system or a .env file.
 environ.Env.read_env(REPO_DIR / '.env')
+
+
+class Bases(Enum):
+    # For the production server
+    PRODUCTION = 'production'
+    # For a developer's environment
+    DEV = 'dev'
+
+
+SETTINGS_BASE = Bases(env.str(
+    'SETTINGS_BASE', choices=[b.value for b in Bases]))
+
+
+DEBUG = (SETTINGS_BASE == Bases.DEV)
+REAL_SERVER = not DEBUG
+
+
+if REAL_SERVER:
+
+    # Host/domain names that this Django site can serve. This is a security
+    # measure to prevent HTTP Host header attacks.
+    # https://docs.djangoproject.com/en/dev/ref/settings/#allowed-hosts
+    ALLOWED_HOSTS = [env('SITE_HOST')]
+
+    # Use HTTPS.
+    # This setting is needed if we have an nginx config that connects to Django
+    # with a non-HTTPS proxy_pass.
+    # https://docs.djangoproject.com/en/dev/ref/settings/#secure-proxy-ssl-header
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+    WSGI_APPLICATION = 'config.wsgi.application'
+
+    # https://docs.djangoproject.com/en/dev/topics/logging/
+    # https://docs.djangoproject.com/en/dev/ref/logging/
+    LOGGING = {
+        'version': 1,
+        'disable_existing_loggers': False,
+        'handlers': {
+            'file': {
+                'level': 'INFO',
+                'class': 'logging.FileHandler',
+                'filename': env('LOG_PATH'),
+            },
+        },
+        'loggers': {
+            'django': {
+                'handlers': ['file'],
+                'level': 'INFO',
+                'propagate': True,
+            },
+        },
+    }
+
+else:
+
+    # When DEBUG is True and ALLOWED_HOSTS is empty, the host is validated
+    # against ['.localhost', '127.0.0.1', '[::1]'].
+    ALLOWED_HOSTS = []
+
+    # No HTTPS.
+    SECURE_PROXY_SSL_HEADER = None
 
 
 # Generate a SECRET_KEY using:
@@ -67,6 +127,9 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+if DEBUG:
+    # For django-querycount.
+    MIDDLEWARE.append('querycount.middleware.QueryCountMiddleware')
 
 ROOT_URLCONF = 'config.urls'
 
@@ -170,7 +233,6 @@ JSON_API_PLURALIZE_TYPES = True
 # 1) specifying the database name on the fly, and
 # 2) schema operations like deleting entire tables (not just emptying them)
 # without having to define migrations.
-# The
 OLD_FZC_DATABASE_NAME = env('OLD_FZC_DATABASE_NAME', default='fzero')
 OLD_FZC_DATABASE_USER = env('OLD_FZC_DATABASE_USER', default='root')
 # Bogus default; there is no reasonable default, but we want a

@@ -13,7 +13,6 @@ Data API for the (upcoming) F-Zero Central website. Uses the Django web framewor
   - There are various ways to do this, with one simple way being `python3.12 -m venv <path/to/environment>` to create the environment, and then `source <path/to/environment>/bin/activate` to activate it.
 - Install Python packages with the environment active: `pip install -r requirements/development.txt`
 - Create an `.env` file at the root of this repository. Specify configuration variable values in this file, using the `.env.dist` file as a template.
-- Set an environment variable to specify you're using the 'development' settings module. `export DJANGO_SETTINGS_MODULE=config.settings.development` on Linux, `set DJANGO_SETTINGS_MODULE=config.settings.development` on Windows.
 - Run `python manage.py migrate` to create the database schema.
 
 ## Sample PostgreSQL setup (Ubuntu)
