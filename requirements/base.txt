@@ -5,27 +5,17 @@
 
 
 # Web framework.
-# Changelogs: https://docs.djangoproject.com/en/dev/releases/
-Django>=4.0,<4.1
-
-# Timezones; a stealth requirement of djangorestframework.
-pytz
+Django>=5.2,<6.0
 
 # REST API framework.
-# Changelog: https://www.django-rest-framework.org/community/release-notes/
-djangorestframework>=3.13.1,<3.14
+djangorestframework==3.18.3
 
 # JSON:API support for the Django REST framework.
-# Changelog: https://github.com/django-json-api/django-rest-framework-json-api/blob/main/CHANGELOG.md
-djangorestframework-jsonapi>=5.0.0,<6.0
+djangorestframework-jsonapi==8.1.0
 
-# Configure Django using either environment variables or a .env file.
-# Changelog: https://github.com/joke2k/django-environ/blob/main/CHANGELOG.rst
-django-environ>=0.8.1,<0.9
+# Define environment-specific Django config in a .env file or
+# environment variables.
+django-environ==0.13.0
 
 # PostgreSQL database adapter for Python.
-# Changelog: https://github.com/psycopg/psycopg2/blob/master/NEWS
-#
-# psycopg 3.x is newer and stable, but isn't supported by Django yet:
-# https://code.djangoproject.com/ticket/33308
-psycopg2>=2.9.2,<2.10
+psycopg[binary]>=3.3.6,<3.4

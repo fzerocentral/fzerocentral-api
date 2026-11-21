@@ -24,4 +24,6 @@ class ChartTag(models.Model):
     def save(self, *args, **kwargs):
         if not self.total_name:
             self.total_name = f"{self.name} total"
+        if (update_fields := kwargs.get('update_fields')) is not None:
+            kwargs['update_fields'] = {'total_name'}.union(update_fields)
         super().save(*args, **kwargs)

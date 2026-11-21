@@ -6,15 +6,12 @@ Data API for the (upcoming) F-Zero Central website. Uses the Django web framewor
 ## Installation for development environments
 
 - Ensure you have the following installed:
-  - Python 3.10.x
-  - PostgreSQL 10 or higher (see below section for a sample PostgreSQL setup)
-  - On Ubuntu, the following apt packages: `python3.10-dev`, `python3.10-venv`, `libpq-dev`
+  - Python 3.12.x (if this doesn't come on your machine by default, you have various options, such as pyenv or installing from source)
+  - PostgreSQL 18 or higher (see below section for a sample PostgreSQL setup)
 - `git clone` this repository.
-- Set up a virtual environment and install Python packages there:
-  - Create a virtual environment at the directory of your choice (can be outside of the repository): `python3.10 -m venv <path/to/environment>`
-  - Activate your environment: `source <path/to/environment>/bin/activate` on Linux, `<path/to/environment>/Scripts/activate` on Windows.
-  - If on Linux, run `pip install wheel`
-  - Run `pip install -r requirements/development.txt` to install packages to your environment. Ensure that there are no installation errors.
+- Create and activate a Python virtual environment.
+  - There are various ways to do this, with one simple way being `python3.12 -m venv <path/to/environment>` to create the environment, and then `source <path/to/environment>/bin/activate` to activate it.
+- Install Python packages with the environment active: `pip install -r requirements/development.txt`
 - Create an `.env` file at the root of this repository. Specify configuration variable values in this file, using the `.env.dist` file as a template.
 - Set an environment variable to specify you're using the 'development' settings module. `export DJANGO_SETTINGS_MODULE=config.settings.development` on Linux, `set DJANGO_SETTINGS_MODULE=config.settings.development` on Windows.
 - Run `python manage.py migrate` to create the database schema.
