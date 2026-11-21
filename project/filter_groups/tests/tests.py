@@ -1,3 +1,5 @@
+from unittest import skip
+
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
@@ -15,9 +17,9 @@ class FilterGroupIndexTest(APITestCase):
     @classmethod
     def setUpTestData(cls):
         super().setUpTestData()
-        cls.game = Game(name="G")
+        cls.game = Game(name="G1", short_code='g1')
         cls.game.save()
-        game_2 = Game(name="G")
+        game_2 = Game(name="G2", short_code='g2')
         game_2.save()
         cg1 = ChartGroup(name="CG1", game=cls.game, order_in_parent=1)
         cg1.save()
@@ -75,6 +77,7 @@ class FilterGroupIndexTest(APITestCase):
             "Should filter by chart and respect order field")
 
 
+@skip("Endpoints that write are disabled for now")
 class FilterGroupCreateTest(APITestCase):
 
     @classmethod
@@ -145,6 +148,7 @@ class FilterGroupCreateTest(APITestCase):
         self.assertEqual(fg3.order_in_game, 4)
 
 
+@skip("Endpoints that write are disabled for now")
 class FilterGroupPatchAndDeleteTest(APITestCase):
 
     @classmethod

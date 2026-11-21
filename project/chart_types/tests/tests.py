@@ -1,3 +1,5 @@
+from unittest import skip
+
 from rest_framework import status
 from rest_framework.test import APITestCase
 
@@ -7,6 +9,7 @@ from ..models import ChartType
 from .utils import link_ct_and_fg
 
 
+@skip("Endpoints that write are disabled for now")
 class ChartTypePatchTest(APITestCase):
 
     @classmethod

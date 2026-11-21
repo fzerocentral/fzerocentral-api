@@ -14,6 +14,6 @@ class ChartSerializer(serializers.ModelSerializer):
     class Meta:
         model = Chart
         fields = [
-            'name', 'chart_group', 'order_in_group', 'chart_type',
+            'id', 'name', 'chart_group', 'order_in_group', 'chart_type',
             'chart_tags',
         ]
